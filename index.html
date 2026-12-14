@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mage Duel — online spell arena</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧙</text></svg>">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0820;color:#eee;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+canvas{display:block;background:#120d2e;image-rendering:auto;cursor:crosshair}
+.screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(40,20,90,.92),rgba(5,3,15,.97));z-index:5}
+.screen.on{display:flex}
+.panel{background:rgba(20,14,50,.95);border:2px solid #6b4dff;border-radius:16px;padding:28px 34px;min-width:360px;max-width:560px;box-shadow:0 0 40px rgba(120,80,255,.4);text-align:center}
+h1{margin:0 0 4px;font-size:46px;letter-spacing:4px;background:linear-gradient(90deg,#ff7a3d,#ffd23d,#b06bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{opacity:.75;margin-bottom:20px}
+input{background:#0d0a24;border:1px solid #5a47b8;color:#fff;border-radius:8px;padding:10px 12px;font-size:16px;width:100%;margin:6px 0}
+button{background:linear-gradient(180deg,#7b5cff,#5432d6);border:0;color:#fff;font-weight:700;font-size:17px;padding:11px 18px;border-radius:9px;cursor:pointer;margin:6px 0;width:100%}
+button:hover{filter:brightness(1.15)}
+button:disabled{opacity:.4;cursor:default;filter:none}
+button.sec{background:#2b2160}
+.row{display:flex;gap:8px;align-items:center}
+.row input{flex:1}
+.row button{width:auto;white-space:nowrap}
+.code{font-size:44px;font-weight:800;letter-spacing:8px;color:#ffd23d;margin:6px 0}
+.link{font-size:13px;word-break:break-all;opacity:.85}
+ul{list-style:none;padding:0;margin:14px 0;text-align:left}
+li{padding:8px 10px;margin:4px 0;background:#181238;border-radius:8px;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.small{font-size:13px;opacity:.7}
+.err{color:#ff7a8a;min-height:20px;margin-top:6px}
+.help{font-size:13px;opacity:.75;margin-top:14px;line-height:1.5}
+kbd{background:#2b2160;border-radius:4px;padding:1px 5px;font-size:12px}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="cv" width="1280" height="720"></canvas></div>
+
+<div id="landing" class="screen on"><div class="panel">
+  <h1>MAGE DUEL</h1>
+  <div class="sub">Online spell arena · 2–6 mages · free-for-all</div>
+  <input id="nameIn" maxlength="14" placeholder="Your mage name">
+  <button id="createBtn">Create game</button>
+  <div class="row"><input id="codeIn" maxlength="5" placeholder="Room code" style="text-transform:uppercase"><button id="joinBtn" class="sec">Join</button></div>
+  <div id="landErr" class="err"></div>
+  <div class="help"><kbd>A</kbd>/<kbd>D</kbd> move · <kbd>W</kbd>/<kbd>Space</kbd> jump (double jump) · <kbd>S</kbd> drop down<br>Mouse aim · <kbd>Click</kbd> cast · <kbd>Shift</kbd> blink<br>Last mage standing wins the round. First to 5 rounds wins.</div>
+</div></div>
+
+<div id="lobby" class="screen"><div class="panel">
+  <div class="small">ROOM CODE</div>
+  <div id="lobCode" class="code">-----</div>
+  <div class="row"><input id="lobLink" readonly><button id="copyBtn" class="sec">Copy link</button></div>
+  <div class="small">Send this link to your friends (up to 6 mages).</div>
+  <ul id="lobList"></ul>
+  <div class="row"><input id="lobName" maxlength="14" placeholder="Your name"><button id="renameBtn" class="sec">Rename</button></div>
+  <button id="startBtn">Start match</button>
+  <div id="lobStatus" class="small"></div>
+  <div id="lobErr" class="err"></div>
+</div></div>
+
+<div id="msg" class="screen"><div class="panel">
+  <h2 id="msgTitle">Disconnected</h2>
+  <div id="msgText" class="sub"></div>
+  <button id="msgBtn">Back to menu</button>
+</div></div>
+
+<script src="peerjs.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
